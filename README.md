@@ -17,6 +17,7 @@ chmod +x ext4recover
 ## Usage
 
 The tool reads the device directly, so run it with **sudo**. Running it with no arguments prints a short usage; `--help` shows every option.
+<img width="1242" height="662" alt="image" src="https://github.com/user-attachments/assets/e30baf87-8e8f-49bc-b551-a0c3a48f31b7" />
 
 ```sh
 # Give the full path of the deleted file: it is found and recovered in one step,
