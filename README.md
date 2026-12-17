@@ -8,7 +8,7 @@ A Linux command-line tool that finds and recovers deleted files on ext4 (and ext
 
 ## Download
 
-Get `ext4recover` from the [Releases](https://github.com/Jylees/Ext4Recover/releases) page.
+Get `ext4recover` from the [Releases](../../releases) page.
 
 ```sh
 chmod +x ext4recover
@@ -17,7 +17,14 @@ chmod +x ext4recover
 ## Usage
 
 The tool reads the device directly, so run it with **sudo**. Running it with no arguments prints a short usage; `--help` shows every option.
-<img width="1242" height="662" alt="image" src="https://github.com/user-attachments/assets/e30baf87-8e8f-49bc-b551-a0c3a48f31b7" />
+
+<p align="center">
+  <img width="900" alt="Recovering a deleted folder with Ext4Recover" src="https://github.com/user-attachments/assets/e30baf87-8e8f-49bc-b551-a0c3a48f31b7" />
+  <br>
+  <sub>Recovering a deleted folder and putting the files back</sub>
+</p>
+
+### Examples
 
 ```sh
 # Give the full path of the deleted file: it is found and recovered in one step,
@@ -39,6 +46,8 @@ sudo ./ext4recover /dev/sdb1 --carve --out /mnt/usb/recovered
 ```
 
 Without `--out`, recovered files go to `/dev/shm/ext4recover` (a RAM disk, so it never overwrites the source, but it is cleared on reboot).
+
+### Options
 
 | Option | Description |
 |---|---|
@@ -65,6 +74,7 @@ When ext4 deletes a file it sets the inode's size to zero and clears its extent 
 ## Limitations
 
 - Recovery depends on the journal still holding the old inode. On a busy file system the journal wraps around and old copies disappear, so run the tool as soon as possible after the deletion and avoid writing to that file system.
+- Files deleted within about 30 seconds of being written may never have reached the disk (delayed allocation), so there is nothing to recover.
 - On SSDs, TRIM (`discard` mount option or `fstrim`) can wipe freed blocks. When the recovered content is all zeros, the tool tells you so.
 - Carving recovers only contiguous files and does not know the original names.
 - Encrypted (fscrypt) directories are not supported.
